@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DPA Insight → Render（クリックだけ）</title>
+    <style>
+      :root {
+        --bg: #1b1230;
+        --card: #2a1f45;
+        --text: #f5f0ff;
+        --muted: #b8a8d9;
+        --accent: #ff5c9e;
+        --accent2: #7c5cff;
+        --ok: #5ce1a6;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+        padding: 1.25rem clamp(0.75rem, 3vw, 2rem) 3rem;
+      }
+      header {
+        max-width: 40rem;
+        margin: 0 auto 1.5rem;
+      }
+      h1 {
+        font-size: 1.35rem;
+        font-weight: 700;
+        margin: 0 0 0.5rem;
+        letter-spacing: 0.02em;
+      }
+      .lead {
+        color: var(--muted);
+        font-size: 0.95rem;
+        margin: 0;
+      }
+      .warn {
+        background: rgba(255, 92, 158, 0.12);
+        border: 1px solid rgba(255, 92, 158, 0.35);
+        border-radius: 12px;
+        padding: 0.85rem 1rem;
+        margin: 1rem auto 1.5rem;
+        max-width: 40rem;
+        font-size: 0.9rem;
+        color: #ffd0e5;
+      }
+      ol.steps {
+        list-style: none;
+        padding: 0;
+        margin: 0 auto;
+        max-width: 40rem;
+        counter-reset: s;
+      }
+      ol.steps > li {
+        counter-increment: s;
+        background: var(--card);
+        border-radius: 14px;
+        padding: 1rem 1.1rem 1.15rem;
+        margin-bottom: 0.85rem;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      ol.steps > li::before {
+        content: counter(s);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.75rem;
+        height: 1.75rem;
+        border-radius: 8px;
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+        font-size: 0.85rem;
+        font-weight: 800;
+        margin-right: 0.5rem;
+        vertical-align: middle;
+      }
+      .step-title {
+        font-weight: 700;
+        font-size: 1.02rem;
+        display: inline;
+      }
+      .step-body {
+        margin: 0.6rem 0 0;
+        padding-left: 0.15rem;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+      .step-body strong {
+        color: var(--text);
+      }
+      a.btn {
+        display: inline-block;
+        margin-top: 0.65rem;
+        padding: 0.55rem 1.1rem;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--accent), #e04090);
+        color: #fff !important;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        box-shadow: 0 4px 16px rgba(255, 92, 158, 0.25);
+      }
+      a.btn:hover {
+        filter: brightness(1.08);
+      }
+      a.btn.secondary {
+        background: linear-gradient(135deg, var(--accent2), #5a3fd4);
+        box-shadow: 0 4px 16px rgba(124, 92, 255, 0.2);
+      }
+      .done {
+        color: var(--ok);
+        font-weight: 600;
+        font-size: 0.9rem;
+        margin-top: 0.5rem;
+      }
+      footer {
+        max-width: 40rem;
+        margin: 2rem auto 0;
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+      footer a {
+        color: #c9b8ff;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>DPA Insight をクラウドに載せる（クリック中心）</h1>
+      <p class="lead">
+        黒い画面（PowerShell）でコマンドを打つ必要はありません。表示どおりにボタンとメニューを押していけば完了です。
+      </p>
+    </header>
+
+    <div class="warn">
+      <strong>料金</strong>：付属の render.yaml は <strong>Starter（有料）</strong>＋<strong>1GB ディスク</strong> 前提です。データをちゃんと残したい場合に使う設定です。
+      <a class="btn secondary" style="margin-top: 0.75rem" href="https://render.com/pricing" target="_blank" rel="noopener">料金表を開く（Render）</a>
+    </div>
+
+    <ol class="steps">
+      <li>
+        <span class="step-title">GitHub のアカウントを作る（まだなら）</span>
+        <div class="step-body">メールで登録するだけです。</div>
+        <a class="btn" href="https://github.com/signup" target="_blank" rel="noopener">GitHub にサインアップ</a>
+      </li>
+      <li>
+        <span class="step-title">GitHub Desktop を入れる</span>
+        <div class="step-body">インストーラの「次へ」を進めるだけ。終わったら<strong>起動</strong>し、表示に従って GitHub に<strong>サインイン</strong>（ブラウザが一度開きます）。</div>
+        <a class="btn" href="https://desktop.github.com/" target="_blank" rel="noopener">GitHub Desktop をダウンロード</a>
+      </li>
+      <li>
+        <span class="step-title">このプロジェクトを Desktop に載せる</span>
+        <div class="step-body">
+          メモ帳に <strong>このフォルダのパス.txt</strong> が開いています（バッチと同時に開きます）。パスを確認できるので、フォルダを探しやすいです。<br />
+          GitHub Desktop のメニュー <strong>File → Add local repository…</strong> → <strong>Choose…</strong> を押し、<strong>この HTML（click-render.html）と同じフォルダ</strong>を選びます。<br />
+          「This directory does not appear to be a Git repository」と出たら、その画面の <strong>「create a repository」</strong> リンクをクリック → <strong>Repository name</strong> はそのままで <strong>Create repository</strong>。
+        </div>
+      </li>
+      <li>
+        <span class="step-title">コミットして GitHub に公開</span>
+        <div class="step-body">
+          左下の <strong>Summary</strong> に短いメモ（例: <code>first</code>）を書く → 青い <strong>Commit to main</strong> をクリック。<br />
+          続けて <strong>Publish repository</strong> が出たらクリック → <strong>名前</strong>はそのままで <strong>Keep this code private</strong> のチェックは<strong>外す（Public）</strong> → <strong>Publish repository</strong>。<br />
+          しばらく待つと GitHub 上にコードが載ります。
+        </div>
+      </li>
+      <li>
+        <span class="step-title">Render にログイン</span>
+        <div class="step-body">GitHub アカウントでログインできるので楽です。</div>
+        <a class="btn secondary" href="https://dashboard.render.com/" target="_blank" rel="noopener">Render を開く</a>
+      </li>
+      <li>
+        <span class="step-title">Blueprint でサービスを作る</span>
+        <div class="step-body">
+          Render 右上 <strong>New</strong> → <strong>Blueprint</strong> → さっき公開した <strong>GitHub リポジトリ</strong>を選ぶ → 画面の指示どおり <strong>Apply</strong>（または Connect）を押す。<br />
+          <code>render.yaml</code> がそのまま使われます。ビルドが終わるまで数分待ちます。
+        </div>
+      </li>
+      <li>
+        <span class="step-title">URL を iPhone に載せる</span>
+        <div class="step-body">
+          Render のサービス画面に出る <strong>https://◯◯◯.onrender.com</strong> を、iPhone の <strong>Safari</strong> で開く → 共有 → <strong>ホーム画面に追加</strong>。
+        </div>
+        <p class="done">ここまでできれば完了です。</p>
+      </li>
+    </ol>
+
+    <footer>
+      コマンドで進めたい人向けの詳細は <code>クラウド24時間-Render手順.md</code> ／ 自動で Git まで進める <code>クラウド-直前まで.bat</code> もあります。
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover"
+    />
+    <meta name="format-detection" content="telephone=no" />
+    <title>DPA Insight</title>
+
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#ff5c9e" />
+    <meta name="color-scheme" content="light" />
+
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="DPA Insight" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <span class="deco-star deco-star-1" aria-hidden="true">✦</span>
+      <span class="deco-star deco-star-2" aria-hidden="true">✧</span>
+      <span class="deco-star deco-star-3" aria-hidden="true">★</span>
+      <span class="deco-star deco-star-4" aria-hidden="true">✦</span>
+      <span class="deco-mickey deco-mickey-1" aria-hidden="true"></span>
+      <span class="deco-mickey deco-mickey-2" aria-hidden="true"></span>
+      <div class="hero-inner">
+        <p class="kicker">Disney Premier Access Analytics</p>
+        <h1><span class="title-script">DPA</span> <span class="title-bold">Insight</span></h1>
+        <p class="lead">
+          DPA売り切れ時刻の記録・分析・予測を1つにまとめたMVP
+        </p>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card today-card" id="today-card">
+        <div class="today-header">
+          <div>
+            <p class="today-kicker">TODAY</p>
+            <h2 id="today-date">ー</h2>
+            <p class="today-sub" id="today-sub">ー</p>
+          </div>
+          <div class="today-parks">
+            <div class="today-park today-park-land" id="today-park-land">
+              <div class="today-park-icon">🏰</div>
+              <div class="today-park-name">ランド</div>
+              <div class="today-crowd"><span id="today-crowd-land">ー</span></div>
+              <div class="today-crowd-label" id="today-label-land">ー</div>
+            </div>
+            <div class="today-park today-park-sea" id="today-park-sea">
+              <div class="today-park-icon">🌊</div>
+              <div class="today-park-name">シー</div>
+              <div class="today-crowd"><span id="today-crowd-sea">ー</span></div>
+              <div class="today-crowd-label" id="today-label-sea">ー</div>
+            </div>
+          </div>
+        </div>
+        <div class="today-grid today-grid-parks">
+          <div class="today-block today-block-land">
+            <h3><span class="today-block-icon">🏰</span> ランド</h3>
+            <div class="today-block-section">
+              <h4>本日開催中のイベント</h4>
+              <div id="today-events-land" class="today-events">ー</div>
+            </div>
+            <div class="today-block-section">
+              <h4>DPA 売り切れ予想（早い順）</h4>
+              <div id="today-soldout-land" class="today-soldout">ー</div>
+            </div>
+            <div class="today-block-section">
+              <h4>PP 発券終了予想（早い順）</h4>
+              <div id="today-pp-land" class="today-soldout today-pp">ー</div>
+            </div>
+          </div>
+          <div class="today-block today-block-sea">
+            <h3><span class="today-block-icon">🌊</span> シー</h3>
+            <div class="today-block-section">
+              <h4>本日開催中のイベント</h4>
+              <div id="today-events-sea" class="today-events">ー</div>
+            </div>
+            <div class="today-block-section">
+              <h4>DPA 売り切れ予想（早い順）</h4>
+              <div id="today-soldout-sea" class="today-soldout">ー</div>
+            </div>
+            <div class="today-block-section">
+              <h4>PP 発券終了予想（早い順）</h4>
+              <div id="today-pp-sea" class="today-soldout today-pp">ー</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="waittime-card">
+        <div class="waittime-head">
+          <div>
+            <h2>公式リアルタイム待ち時間</h2>
+            <p class="note" id="waittime-status">取得中...</p>
+          </div>
+          <button type="button" id="refresh-waittime" class="btn-secondary">今すぐ更新</button>
+        </div>
+        <div class="waittime-tabs" role="tablist">
+          <button type="button" class="waittime-tab active" data-park="land" role="tab">🏰 ランド</button>
+          <button type="button" class="waittime-tab" data-park="sea" role="tab">🌊 シー</button>
+        </div>
+        <div id="waittime-grid" class="waittime-grid">ー</div>
+      </section>
+
+      <section class="card top-highlight">
+        <h2>混雑予想＆日別サマリーカレンダー</h2>
+        <p class="note" id="calendar-hint">各日付をクリックするとその日の詳細（混雑度・DPA売り切れ時刻・待ち時間・イベント）を表示します。</p>
+        <p class="note" id="calendar-legend"></p>
+        <div class="calendar-actions">
+          <button type="button" id="run-daily" class="btn-secondary">今日分を今すぐ集計</button>
+          <span class="note" id="daily-summary-status" style="display:none"></span>
+        </div>
+        <div class="toolbar">
+          <button type="button" id="park-toggle" class="park-toggle" data-park="land" aria-label="パーク切り替え">
+            <span class="park-toggle-icon" aria-hidden="true">🏰</span>
+            <span class="park-toggle-label">東京ディズニーランド</span>
+            <span class="park-toggle-hint" aria-hidden="true">タップでシーへ切替 ⇄</span>
+          </button>
+          <label>
+            参照期間
+            <select id="weekly-range">
+              <option value="all">全期間</option>
+              <option value="180">過去180日</option>
+              <option value="90">過去90日</option>
+              <option value="30">過去30日</option>
+            </select>
+          </label>
+          <button type="button" id="sync-history" class="btn-secondary">履歴を同期</button>
+          <button type="button" id="sync-events" class="btn-secondary">公式イベントを同期</button>
+        </div>
+        <div id="calendar" class="calendar"></div>
+        <div id="event-list" class="event-list"></div>
+      </section>
+
+      <section class="card">
+        <h2>DPA 売り切れダッシュボード</h2>
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab-button active" data-tab="attractions" role="tab" aria-selected="true">アトラクションDPA</button>
+          <button type="button" class="tab-button" data-tab="shows" role="tab" aria-selected="false">ショー・パレードDPA</button>
+        </div>
+
+        <div class="toolbar">
+          <label>
+            自動収集間隔（分）
+            <input type="number" id="interval-minutes" min="5" max="180" value="30" />
+          </label>
+          <button type="button" id="collect-now" class="btn-primary">今すぐ収集</button>
+          <button type="submit" form="auto-form" class="btn-secondary">自動収集を開始</button>
+          <button type="button" id="stop-auto" class="btn-danger">自動収集を停止</button>
+        </div>
+        <form id="auto-form"></form>
+        <p id="auto-status" class="note"></p>
+        <p class="note" id="weekly-updated"></p>
+
+        <div id="official-board" class="official-board"></div>
+
+        <h3>週間トレンド</h3>
+        <div id="weekly-chart" class="weekly-chart"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead id="weekly-head"></thead>
+            <tbody id="weekly-body"></tbody>
+          </table>
+        </div>
+
+        <details class="details-block">
+          <summary>詳細設定（予測・通知・履歴）</summary>
+
+          <div class="sub-block" id="pwa-install-block">
+            <h3>スマホにアプリとして追加（PWA）</h3>
+            <p class="note">
+              ホーム画面に追加すると、ブラウザの枠なしで起動できます。機能はこのページと同じです（無料）。
+            </p>
+            <p id="pwa-extra-hint" class="note" hidden></p>
+            <button type="button" id="pwa-install-btn" class="btn-secondary" hidden>
+              アプリとしてインストール
+            </button>
+          </div>
+
+          <div class="sub-block">
+            <h3>個別予測</h3>
+            <form id="predict-form" class="grid-form">
+              <label>
+                パーク
+                <select name="park" required>
+                  <option value="land">東京ディズニーランド</option>
+                  <option value="sea">東京ディズニーシー</option>
+                </select>
+              </label>
+              <label>
+                アトラクション
+                <input name="attraction" required placeholder="例: ソアリン" maxlength="60" />
+              </label>
+              <label>
+                予測日
+                <input type="date" name="date" required />
+              </label>
+              <label>
+                天候予報
+                <select name="weather" required>
+                  <option value="sunny">晴れ</option>
+                  <option value="cloudy">くもり</option>
+                  <option value="rainy">雨</option>
+                </select>
+              </label>
+              <label>
+                想定混雑度 (1-5)
+                <input type="number" name="crowdLevel" min="1" max="5" required />
+              </label>
+              <button type="submit" class="btn-primary">売り切れ予測を実行</button>
+            </form>
+            <div id="predict-result" class="result">まだ予測していません。</div>
+          </div>
+
+          <div class="sub-block">
+            <h3>通知設定</h3>
+            <form id="alert-form" class="inline-form">
+              <label>
+                通知タイミング（分前）
+                <input type="number" id="alert-before-minutes" min="5" max="180" value="30" />
+              </label>
+              <button type="submit" class="btn-secondary">通知設定を保存</button>
+              <button type="button" id="notify-test" class="btn-secondary">テスト通知</button>
+            </form>
+            <p id="alert-status" class="note"></p>
+          </div>
+
+          <div class="sub-block">
+            <div class="row">
+              <h3>推定売り切れ時刻テーブル</h3>
+              <button id="run-estimation" class="btn-secondary">全アトラクションを再計算</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>アトラクション</th>
+                    <th>推定売り切れ</th>
+                    <th>信頼度</th>
+                    <th>参照件数</th>
+                  </tr>
+                </thead>
+                <tbody id="estimates-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="sub-block">
+            <div class="row">
+              <h3>売り切れ履歴</h3>
+              <button id="clear-data" class="btn-danger">全データ削除</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>日付</th>
+                    <th>曜日</th>
+                    <th>パーク</th>
+                    <th>アトラクション</th>
+                    <th>売り切れ</th>
+                    <th>天候</th>
+                    <th>混雑度</th>
+                    <th>ソース</th>
+                    <th>信頼度</th>
+                  </tr>
+                </thead>
+                <tbody id="records-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <div id="day-modal" class="chart-modal" hidden>
+      <div class="chart-modal-backdrop" data-close="1"></div>
+      <div class="chart-modal-dialog day-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="day-modal-title">
+        <div class="chart-modal-head">
+          <div>
+            <p class="chart-modal-kicker" id="day-modal-kicker">DAILY SUMMARY</p>
+            <h2 id="day-modal-title">ー</h2>
+            <p class="chart-modal-sub" id="day-modal-sub">ー</p>
+          </div>
+          <button type="button" class="chart-modal-close" data-close="1" aria-label="閉じる">×</button>
+        </div>
+        <div id="day-modal-body" class="day-modal-body">ー</div>
+      </div>
+    </div>
+
+    <div id="chart-modal" class="chart-modal" hidden>
+      <div class="chart-modal-backdrop" data-close="1"></div>
+      <div class="chart-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="chart-modal-title">
+        <div class="chart-modal-head">
+          <div>
+            <p class="chart-modal-kicker" id="chart-modal-park">ー</p>
+            <h2 id="chart-modal-title">ー</h2>
+            <p class="chart-modal-sub" id="chart-modal-sub">ー</p>
+          </div>
+          <button type="button" class="chart-modal-close" data-close="1" aria-label="閉じる">×</button>
+        </div>
+        <div class="chart-modal-body">
+          <div class="chart-block">
+            <h3>本日の推移</h3>
+            <div class="chart-legend"><span class="lg-avg">待ち時間</span></div>
+            <div class="chart-wrap"><svg id="chart-today" class="chart-svg" viewBox="0 0 600 240" preserveAspectRatio="none"></svg></div>
+            <p class="chart-note" id="chart-today-note">ー</p>
+          </div>
+          <div class="chart-block">
+            <h3>今週（直近7日）</h3>
+            <div class="chart-legend"><span class="lg-avg">平均</span><span class="lg-peak">ピーク</span></div>
+            <div class="chart-wrap"><svg id="chart-week" class="chart-svg" viewBox="0 0 600 240" preserveAspectRatio="none"></svg></div>
+            <p class="chart-note" id="chart-week-note">ー</p>
+          </div>
+          <div class="chart-block">
+            <h3>今月（直近30日）</h3>
+            <div class="chart-legend"><span class="lg-avg">平均</span><span class="lg-peak">ピーク</span></div>
+            <div class="chart-wrap"><svg id="chart-month" class="chart-svg" viewBox="0 0 600 240" preserveAspectRatio="none"></svg></div>
+            <p class="chart-note" id="chart-month-note">ー</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("/sw.js").catch(() => {});
+        });
+      }
+    </script>
+  </body>
+</html>

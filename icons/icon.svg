@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff5c9e"/>
+      <stop offset="55%" stop-color="#a060e8"/>
+      <stop offset="100%" stop-color="#5f3fb8"/>
+    </linearGradient>
+    <radialGradient id="shine" cx="30%" cy="25%" r="55%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="2.2"/>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" rx="112" ry="112" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="112" ry="112" fill="url(#shine)"/>
+
+  <g transform="translate(256 272)">
+    <circle cx="-112" cy="-84" r="66" fill="#1b1230"/>
+    <circle cx="112"  cy="-84" r="66" fill="#1b1230"/>
+    <circle cx="0"    cy="14"  r="110" fill="#1b1230"/>
+  </g>
+
+  <g transform="translate(256 278)" filter="url(#soft)" opacity="0.18">
+    <circle cx="-112" cy="-84" r="66" fill="#000"/>
+    <circle cx="112"  cy="-84" r="66" fill="#000"/>
+    <circle cx="0"    cy="14"  r="110" fill="#000"/>
+  </g>
+
+  <g font-family="'Fredoka', 'Arial Black', sans-serif" font-weight="900" text-anchor="middle">
+    <text x="256" y="308" font-size="96" fill="#ffffff" letter-spacing="4">DPA</text>
+    <text x="256" y="370" font-size="42" fill="#ffe7a3" letter-spacing="12" font-weight="700">INSIGHT</text>
+  </g>
+
+  <g fill="#ffe7a3" opacity="0.9">
+    <polygon points="80,80 86,96 103,98 90,110 94,128 80,118 66,128 70,110 57,98 74,96"/>
+    <polygon points="432,110 436,122 449,124 439,133 442,146 432,138 422,146 425,133 415,124 428,122"/>
+    <polygon points="92,420 96,432 109,434 99,443 102,456 92,448 82,456 85,443 75,434 88,432"/>
+  </g>
+</svg>

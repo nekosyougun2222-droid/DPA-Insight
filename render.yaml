@@ -1,0 +1,27 @@
+# Blueprint: Starter + 永続ディスク（データ保持）。料金は https://render.com/pricing を参照。
+# 無料プランではディスク不可のため、蓄積データは再起動で消えます。
+services:
+  - type: web
+    name: dpa-insight
+    runtime: node
+    plan: starter
+    region: singapore
+    autoDeploy: true
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: 20.11.1
+      - key: NODE_ENV
+        value: production
+      - key: AUTO_START_MODE
+        value: web
+      - key: AUTO_START_INTERVAL_MINUTES
+        value: "30"
+      - key: DATA_DIR
+        value: /var/data
+    disk:
+      name: dpa-data
+      mountPath: /var/data
+      sizeGB: 1
